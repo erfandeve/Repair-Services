@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      Polyfill متدهایی که esbuild نمی‌تواند ترجمه کند (API هستند، نه نحو).
+      باید پیش از باندل اجرا شود، پس اسکریپت ساده و با نحوِ قدیمی است؛
+      وگرنه خودِ همین تکه روی سافاری قدیمی خطا می‌دهد.
+      سافاری ۱۵.۰ تا ۱۵.۳ هیچ‌کدام از این سه را ندارد.
+    -->
+    <script>
+      if (!Object.hasOwn) {
+        Object.hasOwn = function (o, k) {
+          return Object.prototype.hasOwnProperty.call(Object(o), k)
+        }
+      }
+      if (!Array.prototype.at) {
+        Object.defineProperty(Array.prototype, 'at', {
+          configurable: true,
+          writable: true,
+          value: function (i) {
+            i = Math.trunc(i) || 0
+            if (i < 0) i += this.length
+            return i < 0 || i >= this.length ? undefined : this[i]
+          },
+        })
+      }
+      if (typeof structuredClone !== 'function') {
+        window.structuredClone = function (v) {
+          return v === undefined ? undefined : JSON.parse(JSON.stringify(v))
+        }
+      }
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b13" />
+    <!-- PWA: نصب روی صفحه‌ی اصلی گوشی + نوتیف -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="اوستاپ" />
+    <meta
+      name="description"
+      content="اوستاپ پلتفرم تعمیر آنلاین تاسیسات ساختمان است: درخواست تعمیر ثبت کنید تا نزدیک‌ترین استادکار تاییدشده بپذیرد. قیمت پیش از شروع کار مشخص، پرداخت امن و ضمانت کیفیت."
+    />
+    <!-- تأیید مالکیت سایت در Google Search Console -->
+    <meta name="google-site-verification" content="s1LymTbrh6T-I9gqVz7OKHlQyKLULuLHvooCxlFJL4g" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://ostupp.ir/" />
+
+    <!--
+      پیش‌بارگذاری تصویر هیرو: این تصویر LCP صفحه‌ی اصلی است و چون از داخل
+      کامپوننت React رندر می‌شود، مرورگر بدون preload آن را دیر کشف می‌کند.
+    -->
+    <link
+      rel="preload"
+      as="image"
+      href="/hero-1280.webp"
+      imagesrcset="/hero-640.webp 640w, /hero-960.webp 960w, /hero-1280.webp 1280w, /hero-1672.webp 1672w"
+      imagesizes="(max-width: 1280px) 100vw, 1280px"
+      fetchpriority="high"
+    />
+
+    <title>اوستاپ | تعمیر آنلاین تاسیسات — لوله‌کشی، آبگرمکن، اسپلیت</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

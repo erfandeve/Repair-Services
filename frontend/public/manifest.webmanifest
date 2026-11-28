@@ -1,0 +1,18 @@
+{
+  "name": "اوستاپ — تعمیر آنلاین تاسیسات",
+  "short_name": "اوستاپ",
+  "description": "درخواست تعمیر ثبت کن؛ نزدیک‌ترین استادکار تاییدشده می‌پذیرد و می‌آید.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b13",
+  "theme_color": "#070b13",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

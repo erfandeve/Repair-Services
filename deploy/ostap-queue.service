@@ -1,0 +1,17 @@
+# کارگر صف — نوتیفیکیشن‌های وب‌پوش از اینجا ارسال می‌شوند.
+# اگر این سرویس بالا نباشد، پوش موبایل کار نمی‌کند.
+# /etc/systemd/system/ostap-queue.service
+[Unit]
+Description=Ostap queue worker
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/ostap/backend
+ExecStart=/usr/bin/php8.4 artisan queue:work --sleep=3 --tries=3 --max-time=3600
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

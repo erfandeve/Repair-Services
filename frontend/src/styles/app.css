@@ -1,0 +1,264 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/vazirmatn';
+
+/* ---------------------------------------------------------------------------
+ * دیزاین‌سیستم اوستاپ
+ * تم: صنعتی / تکنولوژیک — پایه سرمه‌ای (Navy/Petrol) + اکشن آبی نئونی
+ * ------------------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Vazirmatn Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* بک‌گراند‌های تیره */
+  --color-ink-950: #05080f;
+  --color-ink-900: #070b13;
+  --color-ink-850: #0a1020;
+  --color-ink-800: #0d1526;
+  --color-ink-700: #131f36;
+  --color-ink-600: #1b2b48;
+  --color-ink-500: #27395a;
+
+  /* سرمه‌ای / پترول (رنگ پایه برند) */
+  --color-navy-900: #071932;
+  --color-navy-800: #0b2545;
+  --color-navy-700: #103358;
+  --color-navy-600: #14456f;
+  --color-petrol-600: #0e5a75;
+  --color-petrol-500: #12708f;
+
+  /* آبی نئونی (اکشن/هایلایت) */
+  --color-neon-400: #5ceeff;
+  --color-neon-500: #22e1ff;
+  --color-neon-600: #06b6d4;
+  --color-electric-400: #6aa5ff;
+  --color-electric-500: #2e7dff;
+  --color-electric-600: #1d5fd8;
+
+  /* وضعیت‌ها */
+  --color-amber-glow: #f5a524;
+  --color-lime-glow: #35d07f;
+  --color-rose-glow: #f4506a;
+
+  /* شعاع و سایه */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  --shadow-glow: 0 0 0 1px rgb(34 225 255 / 0.25), 0 0 24px -4px rgb(34 225 255 / 0.45);
+  --shadow-glow-lg: 0 0 0 1px rgb(34 225 255 / 0.3), 0 0 48px -6px rgb(34 225 255 / 0.55);
+  --shadow-panel: 0 24px 60px -30px rgb(0 0 0 / 0.9);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2.6s ease-in-out infinite;
+  --animate-scan: scan 3.5s linear infinite;
+  --animate-marquee: marquee 32s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    filter: drop-shadow(0 0 6px rgb(34 225 255 / 0.4));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgb(34 225 255 / 0.85));
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* ---------------------------------------------------------------- base ---- */
+@layer base {
+  * {
+    scrollbar-color: var(--color-ink-600) transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink-900);
+    color: #dbe6f5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* پس‌زمینه بلوپرینت صنعتی */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(to left, rgb(34 225 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(34 225 255 / 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, rgb(46 125 255 / 0.16), transparent 60%),
+      radial-gradient(50rem 35rem at 5% 10%, rgb(14 90 117 / 0.22), transparent 60%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink-950);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-600);
+    border-radius: 999px;
+    border: 2px solid var(--color-ink-950);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-navy-600);
+  }
+
+  /* اعداد فارسی در ورودی‌های عددی مزاحم نشوند */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-neon-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(34 225 255 / 0.28);
+    color: #eaf6ff;
+  }
+}
+
+/* ------------------------------------------------------------ utilities --- */
+@utility glass {
+  background: linear-gradient(160deg, rgb(19 31 54 / 0.85), rgb(10 16 32 / 0.9));
+  border: 1px solid rgb(39 57 90 / 0.75);
+  backdrop-filter: blur(14px);
+}
+
+@utility panel {
+  background: linear-gradient(165deg, rgb(13 21 38 / 0.92), rgb(7 11 19 / 0.96));
+  border: 1px solid rgb(27 43 72 / 0.9);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-panel);
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-neon-400), var(--color-electric-500) 65%, #a9c8ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility glow-ring {
+  box-shadow: var(--shadow-glow);
+}
+
+/* خط تزئینی صنعتی */
+@utility hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(245 165 36 / 0.55) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Leaflet در تم تیره */
+.leaflet-container {
+  background: var(--color-ink-850) !important;
+  font-family: var(--font-sans);
+}
+.leaflet-tile {
+  filter: invert(1) hue-rotate(190deg) brightness(0.92) contrast(0.92) saturate(0.75);
+}
+.leaflet-control-attribution {
+  background: rgb(7 11 19 / 0.75) !important;
+  color: #6b7f9c !important;
+}
+.leaflet-control-attribution a {
+  color: #8fa6c4 !important;
+}
+
+/*
+ * گرادیان‌ها روی سافاری قدیمی (زیر ۱۶.۲)
+ * ─────────────────────────────────────
+ * تِیلویند ۴ گرادیان را با فضای رنگی oklab می‌سازد:
+ *     linear-gradient(to left in oklab, …)
+ * سافاری زیر ۱۶.۲ این «in oklab» را نمی‌شناسد، کل background-image را دور
+ * می‌اندازد و دکمه بدون پس‌زمینه می‌ماند. چون متنِ دکمه‌ی اصلی تیره است
+ * (text-ink-950 روی گرادیان روشن)، نتیجه یک دکمه‌ی سیاه و تقریباً نامرئی
+ * روی زمینه‌ی تیره است — همان «دکمه‌ی ثبت درخواست مشکی است».
+ *
+ * این بلوک فقط روی همان مرورگرها اجرا می‌شود و فضای رنگی را برمی‌دارد تا
+ * گرادیان در sRGB کشیده شود؛ تفاوت دیداری‌اش با oklab ناچیز است.
+ */
+@supports not (background-image: linear-gradient(in oklab, red, blue)) {
+  .bg-gradient-to-l {
+    --tw-gradient-position: to left;
+  }
+  .bg-gradient-to-r {
+    --tw-gradient-position: to right;
+  }
+  .bg-gradient-to-t {
+    --tw-gradient-position: to top;
+  }
+  .bg-gradient-to-b {
+    --tw-gradient-position: to bottom;
+  }
+  .bg-gradient-to-br {
+    --tw-gradient-position: to bottom right;
+  }
+  .bg-gradient-to-bl {
+    --tw-gradient-position: to bottom left;
+  }
+}

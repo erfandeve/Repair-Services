@@ -1,0 +1,53 @@
+# ───────────────────────────── Secrets ─────────────────────────────
+# Never commit real credentials: payment-gateway keys, SMS panel login,
+# database passwords, VAPID keys. Only the *.example templates are tracked.
+.env
+.env.*
+!.env.example
+!*.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+*.pem
+*.key
+id_rsa*
+auth.json
+
+# ──────────────────────────── Dependencies ─────────────────────────
+node_modules/
+vendor/
+
+# ────────────────────────────── Builds ─────────────────────────────
+dist/
+dist-ssr/
+build/
+backend/public/build/
+backend/public/hot
+backend/public/storage
+
+# ──────────────────────── Runtime / generated ──────────────────────
+backend/storage/app/private/
+backend/storage/app/public/
+backend/storage/framework/cache/
+backend/storage/framework/sessions/
+backend/storage/framework/views/
+backend/storage/logs/
+backend/bootstrap/cache/
+*.log
+*.sqlite
+*.sqlite-journal
+
+# ───────────────────────────── Editors / OS ────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.zed/
+.nova/
+.phpunit.result.cache
+.phpunit.cache/
+
+# ───────────────────────── Local tooling ───────────────────────────
+.claude/
+frontend-static.zip
